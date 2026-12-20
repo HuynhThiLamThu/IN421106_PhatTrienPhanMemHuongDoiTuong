@@ -5,6 +5,7 @@ Hệ thống quản lý xe, khách hàng và đơn hàng bằng C# và .NET 10. 
 ## Bài tập
 
 - [Chương 1 – Domain Modeling](docs/ch01.md)
+- [Chương 2 – SOLID, Design Patterns và Git](docs/ch02.md)
 - [Chương 3 – Clean Architecture và API](docs/ch03.md)
 - [Chương 4 – EF Core, PostgreSQL và báo cáo](docs/ch04.md)
 - Chương 5 chưa được triển khai.
