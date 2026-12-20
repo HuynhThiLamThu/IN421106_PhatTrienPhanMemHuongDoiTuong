@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="EduHub.Domain/EduHub.Domain.csproj" />
+  <Project Path="EduHub.Application/EduHub.Application.csproj" />
+  <Project Path="EduHub.Infrastructure/EduHub.Infrastructure.csproj" />
+  <Project Path="EduHub.API/EduHub.API.csproj" />
+  <Project Path="EduHub.Demo/EduHub.Demo.csproj" />
+  <Project Path="EduHub.Tests/EduHub.Tests.csproj" />
+  <Project Path="EduHub.IntegrationTests/EduHub.IntegrationTests.csproj" />
+</Solution>
