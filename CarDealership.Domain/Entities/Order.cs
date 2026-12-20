@@ -11,7 +11,13 @@ namespace CarDealership.Domain.Entities
         public Car Car { get; private set; }
         public decimal TotalAmount { get; private set; }
 
-        public Order(string id, Customer customer, Car car)
+        private readonly List<OrderStatusChange> _changes = new();
+        public IReadOnlyCollection<OrderStatusChange> Changes => _changes.AsReadOnly();
+        public OrderStatus Status { get; private set; }
+
+        private Order() { Id = string.Empty; Customer = null!; Car = null!; }
+
+        private Order(string id, Customer customer, Car car)
         {
             if (string.IsNullOrWhiteSpace(id))
                 throw new ArgumentException("Mã đơn hàng không được để trống.");
@@ -24,6 +30,22 @@ namespace CarDealership.Domain.Entities
 
             Id = id;
             TotalAmount = car.Price;
+            Status = OrderStatus.Pending;
+            _changes.Add(OrderStatusChange.Create(id, Status));
+        }
+
+        public static Order Create(string id, Customer customer, Car car)
+            => new(id, customer, car);
+
+        public void Confirm() => ChangeStatus(OrderStatus.Confirmed);
+        public void Cancel() => ChangeStatus(OrderStatus.Cancelled);
+
+        private void ChangeStatus(OrderStatus next)
+        {
+            if (Status != OrderStatus.Pending)
+                throw new InvalidOperationException("Chỉ đơn đang chờ mới có thể thay đổi trạng thái.");
+            Status = next;
+            _changes.Add(OrderStatusChange.Create(Id, next));
         }
     }
 }

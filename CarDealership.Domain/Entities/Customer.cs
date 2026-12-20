@@ -10,7 +10,9 @@ namespace CarDealership.Domain.Entities
         public string FullName { get; private set; }
         public string Phone { get; private set; }
 
-        public Customer(string id, string fullName, string phone)
+        private Customer() { Id = FullName = Phone = string.Empty; }
+
+        private Customer(string id, string fullName, string phone)
         {
             if (string.IsNullOrWhiteSpace(id))
                 throw new ArgumentException("Mã khách hàng không được để trống.");
@@ -25,5 +27,8 @@ namespace CarDealership.Domain.Entities
             FullName = fullName;
             Phone = phone;
         }
+
+        public static Customer Create(string id, string fullName, string phone)
+            => new(id, fullName, phone);
     }
 }

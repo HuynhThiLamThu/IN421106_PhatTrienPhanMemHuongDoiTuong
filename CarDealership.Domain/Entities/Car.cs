@@ -11,7 +11,9 @@ namespace CarDealership.Domain.Entities
         public string Model { get; private set; }
         public decimal Price { get; private set; }
 
-        public Car(string id, string brand, string model, decimal price)
+        private Car() { Id = Brand = Model = string.Empty; }
+
+        private Car(string id, string brand, string model, decimal price)
         {
             if (string.IsNullOrWhiteSpace(id))
                 throw new ArgumentException("Mã xe không được để trống.");
@@ -28,6 +30,15 @@ namespace CarDealership.Domain.Entities
             Id = id;
             Brand = brand;
             Model = model;
+            Price = price;
+        }
+
+        public static Car Create(string id, string brand, string model, decimal price)
+            => new(id, brand, model, price);
+
+        public void UpdatePrice(decimal price)
+        {
+            if (price <= 0) throw new ArgumentException("Giá xe phải lớn hơn 0.");
             Price = price;
         }
     }

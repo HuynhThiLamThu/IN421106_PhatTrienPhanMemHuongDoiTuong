@@ -12,7 +12,7 @@ namespace CarDealership.Domain.Factories
             Customer customer,
             Car car)
         {
-            return new Order(orderId, customer, car);
+            return Order.Create(orderId, customer, car);
         }
     }
 }

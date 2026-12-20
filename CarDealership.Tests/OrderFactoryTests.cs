@@ -1,4 +1,4 @@
-﻿using CarDealership.Domain.Entities;
+using CarDealership.Domain.Entities;
 using CarDealership.Domain.Factories;
 using System;
 using System.Collections.Generic;
@@ -12,12 +12,12 @@ namespace CarDealership.Tests
         public void CreateOrder_WithValidData_ReturnsCorrectOrder()
         {
             // Arrange
-            var customer = new Customer(
+            var customer = Customer.Create(
                 "CUS001",
                 "Nguyen Van A",
                 "0900000000");
 
-            var car = new Car(
+            var car = Car.Create(
                 "CAR001",
                 "Toyota",
                 "Camry",

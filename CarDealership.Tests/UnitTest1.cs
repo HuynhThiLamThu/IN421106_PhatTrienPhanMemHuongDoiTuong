@@ -1,4 +1,4 @@
-﻿
+
 using CarDealership.Domain.Strategies;
 using Xunit;
 
