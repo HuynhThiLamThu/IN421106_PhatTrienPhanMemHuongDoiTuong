@@ -5,7 +5,7 @@ namespace CarDealership.API.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public class OrdersController(DealershipService service) : ControllerBase
+public class OrdersController(OrderService service) : ControllerBase
 {
     [HttpGet("{id}")]
     public async Task<ActionResult<OrderDto>> Get(string id, CancellationToken ct)
@@ -20,9 +20,9 @@ public class OrdersController(DealershipService service) : ControllerBase
 
     [HttpPost("{id}/confirm")]
     public async Task<ActionResult<OrderDto>> Confirm(string id, CancellationToken ct)
-        => Ok(await service.ChangeOrderAsync(id, true, ct));
+        => Ok(await service.ConfirmAsync(id, ct));
 
     [HttpPost("{id}/cancel")]
     public async Task<ActionResult<OrderDto>> Cancel(string id, CancellationToken ct)
-        => Ok(await service.ChangeOrderAsync(id, false, ct));
+        => Ok(await service.CancelAsync(id, ct));
 }

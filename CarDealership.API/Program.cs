@@ -1,5 +1,7 @@
 using CarDealership.Application;
 using CarDealership.Infrastructure;
+using CarDealership.Domain.Factories;
+using CarDealership.Domain.Interfaces;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -21,7 +23,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<BusinessExceptionHandler>();
-builder.Services.AddScoped<DealershipService>();
+builder.Services.AddScoped<CarService>();
+builder.Services.AddScoped<CustomerService>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddSingleton<IOrderFactory, OrderFactory>();
 
 var connection = builder.Configuration.GetConnectionString("Dealership");
 if (string.IsNullOrWhiteSpace(connection))
@@ -65,12 +70,13 @@ using (var scope = app.Services.CreateScope())
         await scope.ServiceProvider.GetRequiredService<DealershipDbContext>().Database.MigrateAsync();
     if (builder.Configuration.GetValue<bool>("SeedData"))
     {
-        var service = scope.ServiceProvider.GetRequiredService<DealershipService>();
+        var service = scope.ServiceProvider.GetRequiredService<CarService>();
+        var customerService = scope.ServiceProvider.GetRequiredService<CustomerService>();
         try { await service.GetCarAsync("CAR001", default); }
         catch (MissingEntityException)
         {
             await service.CreateCarAsync(new("CAR001", "Toyota", "Camry", 850_000_000m), default);
-            await service.CreateCustomerAsync(new("CUS001", "Nguyen Van A", "0900000000"), default);
+            await customerService.CreateCustomerAsync(new("CUS001", "Nguyen Van A", "0900000000"), default);
         }
     }
 }

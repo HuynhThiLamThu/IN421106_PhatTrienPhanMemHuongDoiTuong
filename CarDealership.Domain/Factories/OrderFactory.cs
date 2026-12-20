@@ -1,11 +1,12 @@
-﻿using CarDealership.Domain.Entities;
+using CarDealership.Domain.Entities;
+using CarDealership.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CarDealership.Domain.Factories
 {
-    public class OrderFactory
+    public class OrderFactory : IOrderFactory
     {
         public Order CreateOrder(
             string orderId,

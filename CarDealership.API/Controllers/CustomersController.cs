@@ -5,7 +5,7 @@ namespace CarDealership.API.Controllers;
 
 [ApiController]
 [Route("api/customers")]
-public class CustomersController(DealershipService service) : ControllerBase
+public class CustomersController(CustomerService service) : ControllerBase
 {
     [HttpGet("{id}")]
     public async Task<ActionResult<CustomerDto>> Get(string id, CancellationToken ct)

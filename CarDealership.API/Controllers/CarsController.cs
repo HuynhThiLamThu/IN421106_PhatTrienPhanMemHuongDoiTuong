@@ -5,7 +5,7 @@ namespace CarDealership.API.Controllers;
 
 [ApiController]
 [Route("api/cars")]
-public class CarsController(DealershipService service) : ControllerBase
+public class CarsController(CarService service) : ControllerBase
 {
     [HttpGet]
     public Task<Page<CarDto>> List(string? search, int page = 1, int size = 10, CancellationToken ct = default)
