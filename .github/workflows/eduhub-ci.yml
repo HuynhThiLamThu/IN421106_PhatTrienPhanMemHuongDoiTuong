@@ -1,0 +1,26 @@
+name: EduHub CI
+on:
+  push:
+    branches: [master, feature/eduhub-roadmap]
+    paths: ['EduHub/**', '.github/workflows/eduhub-ci.yml']
+  pull_request:
+    paths: ['EduHub/**', '.github/workflows/eduhub-ci.yml']
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore EduHub/EduHub.slnx
+      - run: dotnet build EduHub/EduHub.slnx --no-restore -c Release
+      - run: dotnet test EduHub/EduHub.slnx --no-build -c Release --collect:"XPlat Code Coverage"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eduhub-coverage
+          path: '**/TestResults/**/coverage.cobertura.xml'
+      - run: docker build -t eduhub .
+        working-directory: EduHub
+      - name: Check image size
+        run: test "$(docker image inspect eduhub --format '{{.Size}}')" -lt 209715200
