@@ -9,6 +9,8 @@ namespace CarDealership.Domain.Entities
         public string Id { get; private set; }
         public Customer Customer { get; private set; }
         public Car Car { get; private set; }
+        public string CustomerId { get; private set; } = string.Empty;
+        public string CarId { get; private set; } = string.Empty;
         public decimal TotalAmount { get; private set; }
 
         private readonly List<OrderStatusChange> _changes = new();
@@ -29,6 +31,8 @@ namespace CarDealership.Domain.Entities
                 ?? throw new ArgumentNullException(nameof(car));
 
             Id = id;
+            CustomerId = customer.Id;
+            CarId = car.Id;
             TotalAmount = car.Price;
             Status = OrderStatus.Pending;
             _changes.Add(OrderStatusChange.Create(id, Status));

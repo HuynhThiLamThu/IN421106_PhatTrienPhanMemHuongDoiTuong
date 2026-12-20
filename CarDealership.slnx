@@ -1,4 +1,9 @@
 <Solution>
+  <Project Path="CarDealership.API/CarDealership.API.csproj" />
+  <Project Path="CarDealership.Application/CarDealership.Application.csproj" />
+  <Project Path="CarDealership.Infrastructure/CarDealership.Infrastructure.csproj" />
+  <Project Path="CarDealership.Demo/CarDealership.Demo.csproj" />
+  <Project Path="CarDealership.IntegrationTests/CarDealership.IntegrationTests.csproj" />
   <Project Path="CarDealership.Domain/CarDealership.Domain.csproj" />
   <Project Path="CarDealership.Tests/CarDealership.Tests.csproj" />
 </Solution>

@@ -41,5 +41,14 @@ namespace CarDealership.Domain.Entities
             if (price <= 0) throw new ArgumentException("Giá xe phải lớn hơn 0.");
             Price = price;
         }
+
+        public void UpdateDetails(string brand, string model, decimal price)
+        {
+            if (string.IsNullOrWhiteSpace(brand) || string.IsNullOrWhiteSpace(model))
+                throw new ArgumentException("Hãng và dòng xe không được để trống.");
+            UpdatePrice(price);
+            Brand = brand;
+            Model = model;
+        }
     }
 }
