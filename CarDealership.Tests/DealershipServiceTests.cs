@@ -1,6 +1,7 @@
 using CarDealership.Application;
 using CarDealership.Domain.Entities;
 using CarDealership.Domain.Factories;
+using CarDealership.Domain.Interfaces;
 using Moq;
 using Xunit;
 
@@ -74,6 +75,26 @@ public class DealershipServiceTests
         Assert.Equal(100m, order.TotalAmount);
         Assert.Equal(OrderStatus.Pending, order.Status);
         orders.Verify(x => x.AddAsync(It.Is<Order>(o => o.Id == "O1"), default), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateOrder_WithFactory_UsesFactoryResult()
+    {
+        // Arrange
+        var car = Car();
+        var customer = Customer();
+        var order = Order.Create("O1", customer, car);
+        var factory = new Mock<IOrderFactory>();
+        cars.Setup(x => x.GetAsync("C1", default)).ReturnsAsync(car);
+        customers.Setup(x => x.GetAsync("U1", default)).ReturnsAsync(customer);
+        factory.Setup(x => x.CreateOrder("O1", customer, car)).Returns(order);
+        var service = new OrderService(cars.Object, customers.Object, orders.Object, work.Object, factory.Object);
+        // Act
+        var result = await service.CreateOrderAsync(new("O1", "U1", "C1"), default);
+        // Assert
+        Assert.Equal("O1", result.Id);
+        factory.Verify(x => x.CreateOrder("O1", customer, car), Times.Once);
+        orders.Verify(x => x.AddAsync(order, default), Times.Once);
     }
 
     [Fact]
